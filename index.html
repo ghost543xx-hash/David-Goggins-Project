@@ -32,10 +32,10 @@ button:hover{background:#d0ff75}
 footer{text-align:center;padding:30px;color:#778477}
 @media(max-width:700px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:1fr}h1{font-size:42px}}
 
-/* Fenêtre de motivation */
-.popup-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.88);animation:fadeIn .25s ease}
-.popup-card{width:min(100%,480px);padding:36px 28px;text-align:center;background:linear-gradient(145deg,#171d16,#0b100c);border:2px solid #87965a;border-radius:4px;box-shadow:0 0 0 5px rgba(135,150,90,.12),0 18px 55px rgba(0,0,0,.65);animation:rise .3s ease}
-.popup-kicker{color:#c2cf83;font-size:11px;font-weight:bold;letter-spacing:3px}
+/* Briefing militaire */
+.popup-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(4,8,5,.94);animation:fadeIn .25s ease}
+.popup-card{width:min(100%,480px);padding:36px 28px;text-align:center;background:linear-gradient(145deg,#171d16,#0b100c);border:2px solid #87965a;border-radius:2px;box-shadow:0 0 0 5px rgba(135,150,90,.12),0 18px 55px rgba(0,0,0,.65);animation:rise .3s ease}
+.popup-kicker{color:#c2cf83;font-size:11px;font-weight:bold;letter-spacing:3px;text-transform:uppercase}
 .popup-card h2{margin:18px 0 12px;font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#e5e9d8}
 .popup-quote{font-size:21px;line-height:1.45;color:#f1f1e8;margin:20px 0 26px;font-weight:700}
 .popup-card button{min-width:160px;background:#87965a;color:#10140c;border-radius:3px;letter-spacing:2px;text-transform:uppercase;font-weight:900;border-bottom:3px solid #59643b}
@@ -49,9 +49,9 @@ footer{text-align:center;padding:30px;color:#778477}
 
 <div class="popup-overlay" id="motivationPopup" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
  <div class="popup-card">
-  <div class="popup-kicker">DAVID GOGGINS PROJECT</div>
-  <h2 id="popupTitle">RAPPEL DU JOUR</h2>
-  <p class="popup-quote">« Si tu ne tires pas, tu mourras le chargeur plein »</p>
+  <div class="popup-kicker">CENTRE DE PRÉPARATION · GENDARMERIE</div>
+  <h2 id="popupTitle">RAPPORT DE MISSION</h2>
+  <p class="popup-quote">« La discipline quand personne ne regarde. Le courage quand tout devient difficile. Le devoir avant le confort. »</p>
   <button type="button" id="closePopup">BIEN REÇU</button>
  </div>
 </div>
