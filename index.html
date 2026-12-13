@@ -110,7 +110,9 @@ footer{text-align:center;padding:30px;color:#778477}
 <script>
 
 const motivationPopup=document.getElementById("motivationPopup");
-document.getElementById("closePopup").addEventListener("click",()=>motivationPopup.remove());
+document.getElementById("closePopup").addEventListener("click",()=>{motivationPopup.style.display="none";});
+// Réaffiche la fenêtre si le visiteur revient sur la page avec Précédent/Suivant.
+window.addEventListener("pageshow",()=>{motivationPopup.style.display="flex";});
 
 const KEY="dgp_sessions";
 let sessions=JSON.parse(localStorage.getItem(KEY)||"[]");
