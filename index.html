@@ -32,7 +32,7 @@ button:hover{background:#d0ff75}
 footer{text-align:center;padding:30px;color:#778477}
 @media(max-width:700px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:1fr}h1{font-size:42px}}
 
-/* Briefing militaire */
+/* Aura obscure et cadrans animés */
 .popup-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(4,8,5,.94);animation:fadeIn .25s ease}
 .popup-card{width:min(100%,480px);padding:36px 28px;text-align:center;background:linear-gradient(145deg,#171d16,#0b100c);border:2px solid #87965a;border-radius:2px;box-shadow:0 0 0 5px rgba(135,150,90,.12),0 18px 55px rgba(0,0,0,.65);animation:rise .3s ease}
 .popup-kicker{color:#c2cf83;font-size:11px;font-weight:bold;letter-spacing:3px;text-transform:uppercase}
@@ -43,14 +43,34 @@ footer{text-align:center;padding:30px;color:#778477}
 @keyframes rise{from{transform:translateY(12px);opacity:0}to{transform:translateY(0);opacity:1}}
 @media(prefers-reduced-motion:reduce){.popup-overlay,.popup-card{animation:none}}
 
+
+/* Aura obscure et cadrans animés */
+body{position:relative;isolation:isolate;overflow-x:hidden;background:radial-gradient(ellipse at 50% 12%,#1d291d 0%,#0b100c 38%,#030504 78%);background-attachment:fixed}
+body:before,body:after{content:"";position:fixed;pointer-events:none;z-index:-1;border-radius:50%;filter:blur(2px)}
+body:before{width:620px;height:620px;top:-210px;right:-170px;background:radial-gradient(circle,rgba(137,160,79,.16) 0%,rgba(83,111,53,.07) 34%,transparent 70%);animation:auraDrift 13s ease-in-out infinite alternate}
+body:after{width:700px;height:700px;bottom:-300px;left:-250px;background:radial-gradient(circle,rgba(81,112,65,.14) 0%,rgba(50,74,45,.06) 38%,transparent 72%);animation:auraDrift 17s ease-in-out infinite alternate-reverse}
+.ambient-dials{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:.48}
+.dial{position:absolute;width:190px;aspect-ratio:1;border:1px solid rgba(164,190,112,.2);border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(177,199,129,.45) 0deg 1deg,transparent 1deg 12deg);mask:radial-gradient(circle,transparent 0 57%,#000 58% 59%,transparent 60% 65%,#000 66% 67%,transparent 68%);animation:dialSpin 38s linear infinite}
+.dial:before{content:"";position:absolute;inset:17%;border:1px solid rgba(177,199,129,.22);border-radius:50%;box-shadow:0 0 28px rgba(137,170,88,.12),inset 0 0 25px rgba(137,170,88,.08)}
+.dial:after{content:"";position:absolute;left:50%;top:19%;width:2px;height:32%;transform-origin:50% 100%;background:linear-gradient(to top,#9eb66a,rgba(158,182,106,0));box-shadow:0 0 9px rgba(177,210,119,.7);animation:needleSweep 9s ease-in-out infinite alternate}
+.dial-one{top:12%;left:-75px}
+.dial-two{right:-85px;top:48%;width:240px;animation-duration:52s;animation-direction:reverse}
+.dial-three{left:18%;bottom:-130px;width:210px;animation-duration:45s}
+@keyframes dialSpin{to{transform:rotate(360deg)}}
+@keyframes needleSweep{from{transform:rotate(-55deg)}to{transform:rotate(55deg)}}
+@keyframes auraDrift{from{transform:translate3d(-18px,-12px,0) scale(.92)}to{transform:translate3d(35px,28px,0) scale(1.12)}}
+@media(max-width:700px){.dial{opacity:.55;transform:scale(.72)}.dial-two{right:-125px}.dial-three{left:-100px}}
+@media(prefers-reduced-motion:reduce){.dial,.dial:after,body:before,body:after{animation:none}}
+
 </style>
 </head>
 <body>
+<div class="ambient-dials" aria-hidden="true"><div class="dial dial-one"></div><div class="dial dial-two"></div><div class="dial dial-three"></div></div>
 
 <div class="popup-overlay" id="motivationPopup" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
  <div class="popup-card">
-  <div class="popup-kicker">CENTRE DE PRÉPARATION · GENDARMERIE</div>
-  <h2 id="popupTitle">RAPPORT DE MISSION</h2>
+  <div class="popup-kicker">DAVID GOGGINS PROJECT</div>
+  <h2 id="popupTitle">RAPPEL</h2>
   <p class="popup-quote">« La discipline quand personne ne regarde. Le courage quand tout devient difficile. Le devoir avant le confort. »</p>
   <button type="button" id="closePopup">BIEN REÇU</button>
  </div>
