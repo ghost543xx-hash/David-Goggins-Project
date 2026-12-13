@@ -45,10 +45,10 @@ footer{text-align:center;padding:30px;color:#778477}
 
 
 /* Aura obscure et cadrans animés */
-body{position:relative;isolation:isolate;overflow-x:hidden;background:#080b09}
+body{position:relative;isolation:isolate;overflow-x:hidden;background:radial-gradient(ellipse at 50% 18%,rgba(150,0,18,.72) 0%,rgba(75,0,10,.88) 38%,#080204 100%);background-attachment:fixed}
 body:before,body:after{content:"";position:fixed;pointer-events:none;z-index:-1;border-radius:50%;filter:blur(2px)}
-body:before{width:620px;height:620px;top:-210px;right:-170px;background:radial-gradient(circle,rgba(137,160,79,.16) 0%,rgba(83,111,53,.07) 34%,transparent 70%);animation:auraDrift 13s ease-in-out infinite alternate}
-body:after{width:700px;height:700px;bottom:-300px;left:-250px;background:radial-gradient(circle,rgba(81,112,65,.14) 0%,rgba(50,74,45,.06) 38%,transparent 72%);animation:auraDrift 17s ease-in-out infinite alternate-reverse}
+body:before{width:620px;height:620px;top:-210px;right:-170px;background:radial-gradient(circle,rgba(190,0,24,.25) 0%,rgba(100,0,14,.12) 34%,transparent 70%);animation:auraDrift 13s ease-in-out infinite alternate}
+body:after{width:700px;height:700px;bottom:-300px;left:-250px;background:radial-gradient(circle,rgba(135,0,18,.22) 0%,rgba(65,0,10,.10) 38%,transparent 72%);animation:auraDrift 17s ease-in-out infinite alternate-reverse}
 .ambient-dials{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:.48}
 .dial{position:absolute;width:190px;aspect-ratio:1;border:1px solid rgba(164,190,112,.2);border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(177,199,129,.45) 0deg 1deg,transparent 1deg 12deg);mask:radial-gradient(circle,transparent 0 57%,#000 58% 59%,transparent 60% 65%,#000 66% 67%,transparent 68%);animation:dialSpin 38s linear infinite}
 .dial:before{content:"";position:absolute;inset:17%;border:1px solid rgba(177,199,129,.22);border-radius:50%;box-shadow:0 0 28px rgba(137,170,88,.12),inset 0 0 25px rgba(137,170,88,.08)}
