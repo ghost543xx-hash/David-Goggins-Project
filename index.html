@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DAVID GOGGINS PROJECT</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080b09;color:#f5f5f5;font-family:Arial,sans-serif}
+header{padding:25px 8%;border-bottom:1px solid #253326}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}
+.logo span,h1 span{color:#b7ff35}
+main{max-width:1100px;margin:auto;padding:45px 20px}
+.hero{margin-bottom:35px}
+.tag{color:#b7ff35;letter-spacing:4px;font-size:12px;font-weight:bold}
+h1{font-size:55px;line-height:1.05;margin:15px 0}
+p{color:#aab3aa}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:30px 0}
+.stat,.panel{background:#121914;border:1px solid #29382c;border-radius:12px;padding:22px}
+.stat small{color:#9ba99c}
+.stat strong{display:block;font-size:32px;margin-top:8px;color:#b7ff35}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+h2{font-size:19px;margin-top:0}
+label{display:block;color:#aab3aa;font-size:12px;margin:12px 0 6px}
+input,select{width:100%;padding:12px;background:#080d09;color:white;border:1px solid #344537;border-radius:6px}
+button{background:#b7ff35;color:#10150c;border:0;padding:13px 18px;font-weight:bold;border-radius:6px;cursor:pointer;margin-top:15px}
+button:hover{background:#d0ff75}
+.session{border-bottom:1px solid #29382c;padding:13px 0}
+.session strong{color:#b7ff35}
+.delete{background:#422323;color:white;margin:0 0 0 10px;padding:7px}
+.empty{color:#849087}
+footer{text-align:center;padding:30px;color:#778477}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:1fr}h1{font-size:42px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">DAVID GOGGINS <span>PROJECT</span></div>
+</header>
+<main>
+ <section class="hero">
+  <div class="tag">DISCIPLINE · CONSISTENCY · PROGRESS</div>
+  <h1>BUILD YOUR<br><span>LEGACY.</span></h1>
+  <p>Ton espace personnel pour suivre tes entraînements et mesurer tes progrès.</p>
+ </section>
+
+ <section class="stats">
+  <div class="stat"><small>SÉANCES</small><strong id="total">0</strong></div>
+  <div class="stat"><small>EXERCICES</small><strong id="exercises">0</strong></div>
+  <div class="stat"><small>VOLUME TOTAL</small><strong id="volume">0 kg</strong></div>
+ </section>
+
+ <section class="layout">
+  <div class="panel">
+   <h2>＋ NOUVELLE SÉANCE</h2>
+   <form id="form">
+    <label>Date</label>
+    <input id="date" type="date" required>
+    <label>Type de séance</label>
+    <select id="type">
+     <option>Musculation</option>
+     <option>Cardio</option>
+     <option>Jambes</option>
+     <option>Haut du corps</option>
+     <option>Full body</option>
+     <option>Mobilité / récupération</option>
+    </select>
+    <label>Exercice</label>
+    <input id="exercise" placeholder="Ex : Développé couché" required>
+    <label>Séries</label>
+    <input id="sets" type="number" min="1" value="3" required>
+    <label>Répétitions</label>
+    <input id="reps" type="number" min="1" value="10" required>
+    <label>Charge (kg)</label>
+    <input id="weight" type="number" min="0" step="0.5" value="0">
+    <button type="submit">ENREGISTRER</button>
+   </form>
+  </div>
+
+  <div class="panel">
+   <h2>HISTORIQUE</h2>
+   <div id="history"><p class="empty">Aucune séance enregistrée.</p></div>
+  </div>
+ </section>
+</main>
+<footer>DAVID GOGGINS PROJECT · NEVER STOP IMPROVING</footer>
+
+<script>
+const KEY="dgp_sessions";
+let sessions=JSON.parse(localStorage.getItem(KEY)||"[]");
+const $=id=>document.getElementById(id);
+$("date").value=new Date().toISOString().slice(0,10);
+
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function render(){
+ $("total").textContent=sessions.length;
+ $("exercises").textContent=new Set(sessions.map(s=>s.exercise.toLowerCase())).size;
+ $("volume").textContent=sessions.reduce((a,s)=>a+s.sets*s.reps*s.weight,0).toLocaleString("fr-FR")+" kg";
+
+ const sorted=[...sessions].sort((a,b)=>b.date.localeCompare(a.date));
+ $("history").innerHTML=sorted.length?sorted.map(s=>`
+  <div class="session">
+   <strong>${escapeHTML(s.exercise)}</strong>
+   <p>${escapeHTML(s.date)} · ${escapeHTML(s.type)}</p>
+   <p>${s.sets} séries × ${s.reps} répétitions · ${s.weight} kg</p>
+   <button class="delete" onclick="removeSession('${s.id}')">SUPPRIMER</button>
+  </div>
+ `).join(""):'<p class="empty">Aucune séance enregistrée.</p>';
+}
+
+function removeSession(id){
+ sessions=sessions.filter(s=>s.id!==id);
+ save();
+}
+
+function save(){
+ localStorage.setItem(KEY,JSON.stringify(sessions));
+ render();
+}
+
+$("form").addEventListener("submit",e=>{
+ e.preventDefault();
+ sessions.push({
+  id:Date.now().toString(),
+  date:$("date").value,
+  type:$("type").value,
+  exercise:$("exercise").value.trim(),
+  sets:Number($("sets").value),
+  reps:Number($("reps").value),
+  weight:Number($("weight").value||0)
+ });
+ save();
+ $("form").reset();
+ $("date").value=new Date().toISOString().slice(0,10);
+ $("sets").value=3;
+ $("reps").value=10;
+ $("weight").value=0;
+});
+
+render();
+</script>
+</body>
+</html>
