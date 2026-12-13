@@ -31,9 +31,31 @@ button:hover{background:#d0ff75}
 .empty{color:#849087}
 footer{text-align:center;padding:30px;color:#778477}
 @media(max-width:700px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:1fr}h1{font-size:42px}}
+
+/* Fenêtre de motivation */
+.popup-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.88);animation:fadeIn .25s ease}
+.popup-card{width:min(100%,480px);padding:36px 28px;text-align:center;background:#111914;border:1px solid #b7ff35;border-radius:16px;box-shadow:0 0 45px rgba(183,255,53,.15);animation:rise .3s ease}
+.popup-kicker{color:#b7ff35;font-size:11px;font-weight:bold;letter-spacing:3px}
+.popup-card h2{margin:18px 0 12px;font-size:24px}
+.popup-quote{font-size:21px;line-height:1.45;color:#fff;margin:20px 0 26px}
+.popup-card button{min-width:140px}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{transform:translateY(12px);opacity:0}to{transform:translateY(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){.popup-overlay,.popup-card{animation:none}}
+
 </style>
 </head>
 <body>
+
+<div class="popup-overlay" id="motivationPopup" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+ <div class="popup-card">
+  <div class="popup-kicker">DAVID GOGGINS PROJECT</div>
+  <h2 id="popupTitle">RAPPEL DU JOUR</h2>
+  <p class="popup-quote">« Si tu n'agis pas, tu laisseras ton potentiel inexploité. »</p>
+  <button type="button" id="closePopup">LET'S GO</button>
+ </div>
+</div>
+
 <header>
  <div class="logo">DAVID GOGGINS <span>PROJECT</span></div>
 </header>
@@ -86,6 +108,10 @@ footer{text-align:center;padding:30px;color:#778477}
 <footer>DAVID GOGGINS PROJECT · NEVER STOP IMPROVING</footer>
 
 <script>
+
+const motivationPopup=document.getElementById("motivationPopup");
+document.getElementById("closePopup").addEventListener("click",()=>motivationPopup.remove());
+
 const KEY="dgp_sessions";
 let sessions=JSON.parse(localStorage.getItem(KEY)||"[]");
 const $=id=>document.getElementById(id);
